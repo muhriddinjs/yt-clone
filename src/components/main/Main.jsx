@@ -14,7 +14,7 @@ const Main = () => {
     const getData = async () => {
       try {
         const data = await ApiService.fetching(
-          "search?part=snippet&q=messi&type=video&maxResults=10",
+          `search?part=snippet&q=${selectedCategory}&type=video&maxResults=50`,
         );
         setVideos(data);
       } catch (error) {
@@ -24,7 +24,7 @@ const Main = () => {
     getData();
 
     // ApiService.fetching('search').then(data => console.log(data));
-  }, []);
+  }, [selectedCategory]);
 
   return (
     <Stack>

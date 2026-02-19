@@ -1,9 +1,10 @@
-export {default as App} from './app/app'
-export {default as Main} from './main/Main'
-export {default as Channel} from './channel/Channel'
-export {default as Search} from './Search/Search'
-export {default as VideoDetail} from './VideoDetail/VideoDetail'
-export {default as Navbar} from './Navbar/Navbar'
-export {default as SearchBar} from './SearchBar/SearchBar'
-export {default as Category} from './Category/Category'
-export {default as Videos} from './Videos/Videos'
+export { default as App } from "./app/app";
+export { default as Main } from "./main/Main";
+export { default as Channel } from "./channel/Channel";
+export { default as Search } from "./Search/Search";
+export { default as VideoDetail } from "./VideoDetail/VideoDetail";
+export { default as Navbar } from "./Navbar/Navbar";
+export { default as SearchBar } from "./SearchBar/SearchBar";
+export { default as Category } from "./Category/Category";
+export { default as Videos } from "./Videos/Videos";
+export { default as VideoCard } from "./VideoCard/VideoCard";

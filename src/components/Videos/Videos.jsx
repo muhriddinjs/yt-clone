@@ -1,28 +1,23 @@
 import { Box, Stack } from "@mui/material";
-import {VideoCard} from '../'
+import {ChannelCard, VideoCard} from '../'
 
 const Videos = ({ videos }) => {
   console.log(videos.items);
 
   return (
-    <Stack
+    <Box
       width={"100%"}
-      direction={"row"}
-      flexWrap={"wrap"}
-      justifyContent={"start"}
-      alignItems={"center"}
       gap={2}
+      display={'grid'}
+      gridTemplateColumns={'repeat(4, 1fr)'}
     >
       {videos?.items?.map((item) => (
         <Box key={item.id.videoId}>
           {item.id.videoId && <VideoCard video={item} />}
+          {item.id.channelId && <ChannelCard video={item} />}
         </Box>
-        // <div >
-        //   <img src={item.snippet.thumbnails.medium.url} alt="" />
-        //   <p style={{ marginBottom: "20px" }}>{item.snippet.title}</p>
-        // </div>
       ))}
-    </Stack>
+    </Box>
   );
 };
 

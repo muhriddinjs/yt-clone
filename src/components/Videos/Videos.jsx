@@ -1,18 +1,24 @@
-import { Box, Stack } from "@mui/material";
-import {ChannelCard, VideoCard} from '../'
+import { Box } from "@mui/material";
+import { ChannelCard, Loader, VideoCard } from "../";
 
 const Videos = ({ videos }) => {
-  console.log(videos.items);
+  // console.log(videos.items);
+  if(!videos?.items?.length) return <Loader/>
 
   return (
     <Box
-      width={"100%"}
+      display="grid"
+      gridTemplateColumns={{
+        xs: "1fr",
+        sm: "repeat(2, 1fr)",
+        md: "repeat(3, 1fr)",
+        lg: "repeat(4, 1fr)",
+      }}
       gap={2}
-      display={'grid'}
-      gridTemplateColumns={'repeat(4, 1fr)'}
+      width="100%"
     >
-      {videos?.items?.map((item) => (
-        <Box key={item.id.videoId}>
+      {videos?.items?.map((item, idx) => (
+        <Box key={idx}>
           {item.id.videoId && <VideoCard video={item} />}
           {item.id.channelId && <ChannelCard video={item} />}
         </Box>
